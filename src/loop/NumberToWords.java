@@ -2,7 +2,14 @@ package loop;
 
 public class NumberToWords {
 
-    //The method should print out the passed number using words for the digits.
+    public static void main(String[] args) {
+        numberToWords(1456780);
+    }
+
+    /**
+     * The method prints out the input number in words for each digit.
+     * @param number
+     */
     public static void numberToWords(int number){
         if (number < 0) {
             System.out.println("Invalid Value");
@@ -41,7 +48,19 @@ public class NumberToWords {
         }
     }
 
-
+    /**
+     * helper method to reverse the number
+     * @return reverse of input number
+     */
+    public static int reverse(int number) {
+        int reverse = 0;
+        while (number != 0) {
+            // multiply by 10 then and add last digit (number % 10)
+            reverse = reverse * 10 + number % 10;
+            number /= 10; // discard last digit
+        }
+        return reverse;
+    }
 
 
     /**
@@ -66,20 +85,6 @@ public class NumberToWords {
         }
 
         return count;
-    }
-
-    /**
-     * reverse method
-     * @return
-     */
-    public static int reverse(int number) {
-        int reverse = 0;
-        while (number != 0) {
-            // multiply by 10 then and add last digit (number % 10)
-            reverse = reverse * 10 + number % 10;
-            number /= 10; // discard last digit
-        }
-        return reverse;
     }
 
 }
