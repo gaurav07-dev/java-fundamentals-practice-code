@@ -4,6 +4,7 @@ public class LargestPrimeFactor {
 
     public static void main(String[] args) {
         System.out.println(getLargestPrime(45));
+        System.out.println(getLargestPrime(7));
     }
     /**
      * The method should calculate the largest prime factor of a given number and return it.
@@ -18,13 +19,13 @@ public class LargestPrimeFactor {
         }
 
         int factor = -1;
-        for (int i = 2; i * i <= number; i++) {
-            if (number % i != 0) {
-                continue;
-            }
-            factor = i;
-            while (number % i == 0) {
-                number /= i;
+        for (int i = 2; (i*i) <= number; i++) {
+            if (number % i == 0){
+                factor = i;
+                //keep dividing with same number
+                while (number % i == 0) {
+                    number /= i;
+                }
             }
         }
         return number == 1 ? factor : number;
