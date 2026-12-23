@@ -6,6 +6,9 @@ public class StringDemo {
     public static void main(String[] args) {
         String str = "Bye, World! It's a fine day. Have a nice day.";
 
+        /**
+         * Static Factory Methods  => String.format and String.join are being used here
+         */
 
         //################# STRING INSPECTION METHOD ###################
         int length = str.length();
